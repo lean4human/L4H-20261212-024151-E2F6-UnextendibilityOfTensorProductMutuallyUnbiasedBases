@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single prime-power factor is outside the domain. The factor order may vary and only relabels tensor coordinates.",
+      "clause": "factorization",
+      "conclusion": "The dependent product of the finite coordinate types indexes the complex space whose dimension enters the final overlap condition.",
+      "definitions": "Each factor is a positive power of its assigned prime, and the ambient dimension is the product of these powers.",
+      "dependencies": "Equation One dot Five and Theorem Six dot One specify the factorization. The target uses the natural-number prime predicate and finite products.",
+      "hypotheses": "The count lower bound supplies at least two factors. Injectivity supplies distinct primes, and the exponent of each is positive.",
+      "nonvacuity": "The domain includes dimension six via the primes two and three with both exponents equal to one.",
+      "quantifiers": "The claim applies to every factor count and every assignment of primes and exponents meeting the stated conditions.",
+      "scope_and_credit": "McNulty and Weigert use this domain for Problem Ten dot Eight. Klappenecker and Rötteler supplied the tensor product lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every factor dimension is at least two, so admissible counts are at least three and the label set is nonempty.",
+      "clause": "family-size",
+      "conclusion": "These conditions fix the common number of labels in all local families and therefore in the product family.",
+      "definitions": "A common count that is at most every local dimension plus one and equals one such value is their minimum.",
+      "dependencies": "Theorem Six dot One uses the prime-power value of the maximum local family size and then selects its minimum over the factors.",
+      "hypotheses": "The common count is bounded above by each factor dimension plus one, and equality holds for at least one factor.",
+      "nonvacuity": "The factor index set is finite and nonempty, so the minimum exists. For factors of dimensions two and three it equals three.",
+      "quantifiers": "For each admissible factorization, the target ranges over natural counts satisfying both the upper bounds and attainment conditions.",
+      "scope_and_credit": "The chosen count is the size of the family in the construction credited to Klappenecker and Rötteler.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal includes every vector and imposes unit norm. The off-diagonal conditions impose orthogonality for distinct indices.",
+      "clause": "local-orthonormality",
+      "conclusion": "A dimension-sized orthonormal family spans its local space and supplies an orthonormal basis for the tensor construction.",
+      "definitions": "A local vector is a list of complex coordinates. The conjugate-linear first argument gives the Hermitian Gram entry.",
+      "dependencies": "Definition One dot One begins with orthonormal bases. Finite coordinate sums with complex conjugation represent their inner products.",
+      "hypotheses": "The Gram entry is one on the diagonal and zero off the diagonal. The number of vectors equals the local complex dimension.",
+      "nonvacuity": "The complete mutually unbiased systems in prime-power dimensions provide local orthonormal bases from which the required count can be chosen.",
+      "quantifiers": "The target ranges over every labeled array of local vectors and checks every factor, basis label and ordered pair of local vector indices.",
+      "scope_and_credit": "This condition formalizes the basis definition used in the source, independently of the six-dimensional unextendibility result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct labels avoid imposing an unbiasedness constraint on a basis against itself. Each factor dimension is positive.",
+      "clause": "local-unbiasedness",
+      "conclusion": "The equation makes the labeled family pairwise mutually unbiased in each factor in the sense of Equation One dot Two.",
+      "definitions": "Complex norm squared is the squared modulus of the complex inner product, and the local reciprocal uses the factor dimension.",
+      "dependencies": "Definition One dot One and Equation One dot Two give the squared overlap and its reciprocal dimension. Theorem Six dot One uses such local families.",
+      "hypotheses": "The local Gram condition supplies two orthonormal bases, and the basis labels must be distinct before imposing the overlap equation.",
+      "nonvacuity": "Selecting the common count from a complete prime-power family preserves all pairwise overlap equations.",
+      "quantifiers": "For each factor and each pair of different basis labels, every vector from one basis is tested against every vector from the other.",
+      "scope_and_credit": "This is the mutual unbiasedness hypothesis of the tensor product construction invoked by Problem Ten dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of all local tuples includes the full number of vectors in each basis. Unequal factor dimensions are handled by the dependent index.",
+      "clause": "tensor-product-family",
+      "conclusion": "The product family gives full orthonormal bases in the ambient complex space. Cross-basis squared overlaps multiply to the reciprocal ambient dimension.",
+      "definitions": "A product vector coordinate multiplies the corresponding local coordinates. The ambient inner product sums conjugate-coordinate products.",
+      "dependencies": "This is the coordinate description of the tensor product in the proof of Theorem Six dot One. Its inner product factors across the tensor coordinates.",
+      "hypotheses": "For a fixed label the construction uses that label in every factor and includes every allowed local vector tuple.",
+      "nonvacuity": "The admissible local systems yield actual product families, including triples in dimension six.",
+      "quantifiers": "Every basis label produces a product basis. Its vector and coordinate indices each range over all tuples of local indices.",
+      "scope_and_credit": "Klappenecker and Rötteler established the lower bound. The source review gives the labeled construction to which its own question refers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extension coordinates are unrestricted complex vectors, including entangled ones. Its cardinality equals the total ambient dimension.",
+      "clause": "arbitrary-extension",
+      "conclusion": "The final negation states ordinary unextendibility. A counterexample would supply admissible source data and a whole additional orthonormal basis.",
+      "definitions": "The extension is a square complex coordinate array on the ambient index. Unit norm and pairwise orthogonality give a full orthonormal basis.",
+      "dependencies": "Subsection Six dot Ten defines ordinary extendibility by adding a basis. Its separate strong condition rules out even one additional unbiased vector.",
+      "hypotheses": "The antecedents fix the allowed product family. The new basis must meet the ambient reciprocal squared-overlap equation with every original basis vector.",
+      "nonvacuity": "The product coordinate index is nonempty and the orthogonality conditions define an ambient basis. The source records dimension six as a substantive instance.",
+      "quantifiers": "For every allowed dimension and labeled choice, the claim denies existence of an extension satisfying three conditions. Its overlap condition is universal over original labels and both vector indices.",
+      "scope_and_credit": "Problem Ten dot Eight is the review authors’ general question. Their cited result establishes the stronger property for the six-dimensional product triples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9e1cba5af6caa5a7e847f9256691c9d4886972abca3353fabde6ba7dde03667",
+  "repository": "lean4human/L4H-20261212-024151-E2F6-UnextendibilityOfTensorProductMutuallyUnbiasedBases",
+  "reviewer_operation": "site-review-pIkayPr5Gafep3vsqWYyzix3CjszCrOgVcVflxUxlLU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Ten dot Eight and its surrounding text in subsection Ten dot Three identify the family from Theorem Six dot One as the subject of the question. Definition One dot One supplies the orthonormality and mutual unbiasedness conditions, and the proof of Theorem Six dot One supplies the factorization, common count, labeled choices and tensor coordinates. Subsection Six dot Ten specifies extension by a full basis. The clauses cover all these conditions and the resulting universal claim about the absence of an extension. The immediate source paragraph credits a six-dimensional special case.",
+  "source_digest": "97b5c2790807336e08cc6d02c2fd5aed004f5328a13d713b9e0933f205c51255",
+  "target_id": "proposition"
+}
