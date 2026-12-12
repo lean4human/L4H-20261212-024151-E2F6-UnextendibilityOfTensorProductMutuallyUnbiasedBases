@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024151-E2F6-UnextendibilityOfTensorProductMutuallyUnbiasedBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In each factor $\\mathbb{C}^{q_i}$, choose and label $\\mu$ pairwise mutually unbiased bases $B^{(i)}_1,\\ldots,B^{(i)}_\\mu$. For each $k=1,\\ldots,\\mu$, form the basis $B_k=\\bigotimes_{i=1}^{r} B^{(i)}_k$ of $H=\\bigotimes_{i=1}^{r}\\mathbb{C}^{q_i}$, consisting of all tensor products of one vector from each $B^{(i)}_k$. For every such dimension and every choice of the labeled local families, is $\\{B_1,\\ldots,B_\\mu\\}$ unextendible? In other words, is there no further orthonormal basis $E$ of $H$ such that $|\\langle u,v\\rangle|^2=1/d$ for every $k$, every $u\\in B_k$ and every $v\\in E$? The additional basis may contain arbitrary vectors of $H$.",
+          "title": "Are the tensor product families of mutually unbiased bases in composite dimensions unextendible?",
+          "value": "The question asks whether a construction that guarantees mutually unbiased families in every composite dimension can be enlarged by adding another mutually unbiased basis. It extends the six-dimensional result to an arbitrary prime-power factorization and choice of local families."
+        },
+        "zh": {
+          "statement": "在每个因子空间 $\\mathbb{C}^{q_i}$ 中，任选 $\\mu$ 组两两互无偏的基，并编号为 $B^{(i)}_1,\\ldots,B^{(i)}_\\mu$。对每个 $k=1,\\ldots,\\mu$，在 $H=\\bigotimes_{i=1}^{r}\\mathbb{C}^{q_i}$ 中构造基 $B_k=\\bigotimes_{i=1}^{r}B^{(i)}_k$，其向量取遍从各 $B^{(i)}_k$ 中各选一个向量所得的张量积。对于每个这样的维度和每种带编号的局部基族选择，$\\{B_1,\\ldots,B_\\mu\\}$ 是否都不可扩张？也就是说，是否不存在另一组 $H$ 的标准正交基 $E$，使得对每个 $k$、每个 $u\\in B_k$ 和每个 $v\\in E$，都有 $|\\langle u,v\\rangle|^2=1/d$？新增基可以包含 $H$ 中任意类型的向量。",
+          "title": "合数维度的互无偏张量积基族是否不可扩张？",
+          "value": "本题询问，在任意非素数幂的合数维度中，由各素数幂因子的局部基族构成的互无偏基族，能否通过加入另一组互无偏基而扩张。六维已有结论，一般问题涵盖上述全部维度和局部基族的选择。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Problem Ten dot Eight on page seventy-eight of the McNulty and Weigert review, arXiv version two. The tensor product construction is in Theorem Six dot One on page thirty-nine, and extendibility is defined in subsection Six dot Ten on page forty-seven.",
+        "path": "README.md",
+        "prior_credit": "Andreas Klappenecker and Martin Rötteler established the tensor product lower bound cited in the question. Daniel McNulty and Stefan Weigert proved strong unextendibility for every triple of mutually unbiased product bases in dimension six. Their review records this case in the paragraph following the question.",
+        "revision": "b69da0f02b41c0c71b9bd8f2903f62f6a4d4ea48",
+        "sha256": "946945c61baafa28855c5474accf33071d496accfa5016181ebe8144ed870cc0"
+      },
+      "state": "preparing",
+      "target_digest": "b26009adc211c87db1fa97b74b27624273ad17dbb7aec3349eee76591093b6a2"
+    }
+  }
 }
