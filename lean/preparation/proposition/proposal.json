@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d=\\prod_{i=1}^{r}q_i$, where $r\\ge 2$ and $q_i=p_i^{n_i}$ for pairwise distinct primes $p_i$ and positive integers $n_i$.",
+      "id": "factorization",
+      "lean_fragment": "  ∀ (factorCount : ℕ) (prime exponent : Fin factorCount → ℕ),\n    2 ≤ factorCount →\n    Function.Injective prime →\n    (∀ i, Nat.Prime (prime i) ∧ 0 < exponent i) →\n    let factorDimension := fun i : Fin factorCount => prime i ^ exponent i\n    let dimension := Finset.univ.prod factorDimension\n    let Index := (i : Fin factorCount) → Fin (factorDimension i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\mu=\\min_{1\\le i\\le r}(q_i+1)$.",
+      "id": "family-size",
+      "lean_fragment": "    ∀ (count : ℕ),\n      (∀ i, count ≤ factorDimension i + 1) →\n      (∃ i, count = factorDimension i + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a complex Hilbert space of dimension $m$, two orthonormal bases are mutually unbiased",
+      "id": "local-orthonormality",
+      "lean_fragment": "      ∀ (localBases : (i : Fin factorCount) →\n          Fin count → Fin (factorDimension i) → Fin (factorDimension i) → ℂ),\n        (∀ (i : Fin factorCount) (k : Fin count) (a b : Fin (factorDimension i)),\n          Finset.univ.sum (fun x : Fin (factorDimension i) =>\n            star (localBases i k a x) * localBases i k b x) =\n              (if a = b then (1 : ℂ) else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|\\langle u,v\\rangle|^2=1/m$ for every vector $u$ of the first and every vector $v$ of the second. A family of mutually unbiased bases satisfies this condition for each pair of distinct bases.",
+      "id": "local-unbiasedness",
+      "lean_fragment": "        (∀ (i : Fin factorCount) (k l : Fin count), k ≠ l →\n          ∀ a b : Fin (factorDimension i),\n            Complex.normSq\n              (Finset.univ.sum (fun x : Fin (factorDimension i) =>\n                star (localBases i k a x) * localBases i l b x)) =\n                  (1 : ℝ) / (factorDimension i : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k=1,\\ldots,\\mu$, form the basis $B_k=\\bigotimes_{i=1}^{r} B^{(i)}_k$ of $H=\\bigotimes_{i=1}^{r}\\mathbb{C}^{q_i}$, consisting of all tensor products of one vector from each $B^{(i)}_k$.",
+      "id": "tensor-product-family",
+      "lean_fragment": "        let productBasis := fun (k : Fin count) (a x : Index) =>\n          Finset.univ.prod (fun i : Fin factorCount => localBases i k (a i) (x i))\n        let inner := fun (v w : Index → ℂ) =>\n          Finset.univ.sum (fun x : Index => star (v x) * w x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such dimension and every choice of the labeled local families, is $\\{B_1,\\ldots,B_\\mu\\}$ unextendible? In other words, is there no further orthonormal basis $E$ of $H$ such that $|\\langle u,v\\rangle|^2=1/d$ for every $k$, every $u\\in B_k$ and every $v\\in E$? The additional basis may contain arbitrary vectors of $H$.",
+      "id": "arbitrary-extension",
+      "lean_fragment": "        ¬ ∃ extension : Index → Index → ℂ,\n          (∀ a : Index, inner (extension a) (extension a) = 1) ∧\n          (∀ a b : Index, a ≠ b → inner (extension a) (extension b) = 0) ∧\n          (∀ (k : Fin count) (a b : Index),\n            Complex.normSq (inner (productBasis k a) (extension b)) =\n              (1 : ℝ) / (dimension : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f56b7b6a12be91bcd7c4386df07bb52959a64b9c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies the factor sizes, the shared number of local bases, every permitted choice of those bases and the condition for adding a full orthonormal basis.",
+      "credit": "Daniel McNulty and Stefan Weigert posed Problem Ten dot Eight in the cited review. Andreas Klappenecker and Martin Rötteler established the tensor product lower bound. McNulty and Weigert also proved strong unextendibility of all mutually unbiased product triples in dimension six.",
+      "motivation": "The tensor product construction gives mutually unbiased bases in every composite dimension covered by the review. The question asks whether those particular families can be enlarged while retaining all their original bases.",
+      "statement": "In each factor $\\mathbb{C}^{q_i}$, choose and label $\\mu$ pairwise mutually unbiased bases $B^{(i)}_1,\\ldots,B^{(i)}_\\mu$. For each $k=1,\\ldots,\\mu$, form the basis $B_k=\\bigotimes_{i=1}^{r} B^{(i)}_k$ of $H=\\bigotimes_{i=1}^{r}\\mathbb{C}^{q_i}$, consisting of all tensor products of one vector from each $B^{(i)}_k$. For every such dimension and every choice of the labeled local families, is $\\{B_1,\\ldots,B_\\mu\\}$ unextendible? In other words, is there no further orthonormal basis $E$ of $H$ such that $|\\langle u,v\\rangle|^2=1/d$ for every $k$, every $u\\in B_k$ and every $v\\in E$? The additional basis may contain arbitrary vectors of $H$.",
+      "title": "Are the tensor product families of mutually unbiased bases in composite dimensions unextendible?"
+    },
+    "zh": {
+      "contribution": "形式化明确了各因素数幂维度、局部基族的共同基数、所有允许的局部基族选择，以及新增整组标准正交基必须满足的条件。",
+      "credit": "丹尼尔·麦克纳尔蒂与斯特凡·魏格特在所引综述中提出问题十点八。安德烈亚斯·克拉彭内克与马丁·勒特勒建立了张量积构造给出的下界。麦克纳尔蒂与魏格特还证明了六维任意互无偏乘积基三元组的强不可扩张性。",
+      "motivation": "张量积构造在综述所讨论的每个非素数幂合数维度中给出互无偏基族。本题询问能否保留构造所得的所有基，再加入一组互无偏基。",
+      "statement": "在每个因子空间 $\\mathbb{C}^{q_i}$ 中，任选 $\\mu$ 组两两互无偏的基，并编号为 $B^{(i)}_1,\\ldots,B^{(i)}_\\mu$。对每个 $k=1,\\ldots,\\mu$，在 $H=\\bigotimes_{i=1}^{r}\\mathbb{C}^{q_i}$ 中构造基 $B_k=\\bigotimes_{i=1}^{r}B^{(i)}_k$，其向量取遍从各 $B^{(i)}_k$ 中各选一个向量所得的张量积。对于每个这样的维度和每种带编号的局部基族选择，$\\{B_1,\\ldots,B_\\mu\\}$ 是否都不可扩张？也就是说，是否不存在另一组 $H$ 的标准正交基 $E$，使得对每个 $k$、每个 $u\\in B_k$ 和每个 $v\\in E$，都有 $|\\langle u,v\\rangle|^2=1/d$？新增基可以包含 $H$ 中任意类型的向量。",
+      "title": "合数维度的互无偏张量积基族是否不可扩张？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024151-E2F6-UnextendibilityOfTensorProductMutuallyUnbiasedBases",
+  "review_scope": {
+    "boundary_cases": "The smallest dimension in the domain is six, with three product bases. Distinct positive prime powers have distinct sizes, and prime-power ambient dimension lies outside the domain.",
+    "correspondence": {
+      "conclusion": "For every such choice there is no additional ambient orthonormal basis whose vectors satisfy the mutual unbiasedness condition with every vector of every constructed basis.",
+      "correspondence": "Finite coordinate indices and Gram equations express the local and ambient bases. Pointwise products express the tensor construction, and complex norm squared expresses the cross-basis overlap.",
+      "definitions": "The source uses orthonormal bases in a finite complex Hilbert space. Mutual unbiasedness means that each squared overlap between different bases equals the reciprocal of the dimension.",
+      "hypotheses": "There are at least two distinct prime factors with positive exponents. Each factor carries a labeled pairwise mutually unbiased family whose size is the minimum of the local dimensions increased by one.",
+      "reviewer": "site-review-pIkayPr5Gafep3vsqWYyzix3CjszCrOgVcVflxUxlLU",
+      "scope": "The original question covers every composite dimension in the review’s convention and every labeled local choice in the specified construction. The source establishes the six-dimensional case.",
+      "source_statement": "Problem Ten dot Eight asks whether the family of product bases constructed in Theorem Six dot One is unextendible in composite dimensions."
+    },
+    "dependencies": "The source interpretation uses Definition One dot One and its overlap equation, Theorem Six dot One and its construction, and the definition of extendibility in subsection Six dot Ten. The Lean target imports Mathlib.",
+    "domains": "All factor counts, prime labels, exponent labels and basis counts are natural numbers on finite index sets. Local and ambient vectors have complex coordinates.",
+    "nonvacuity": "The complete systems in prime-power dimensions provide local families in every allowed factor. Selecting the common minimum number of bases from each gives instances of the proposition.",
+    "preparer": "site-publication-f56b7b6a12be91bcd7c4386df07bb52959a64b9c",
+    "reviewer": "site-review-pIkayPr5Gafep3vsqWYyzix3CjszCrOgVcVflxUxlLU",
+    "source_sha256": "97b5c2790807336e08cc6d02c2fd5aed004f5328a13d713b9e0933f205c51255",
+    "target_digest": "b26009adc211c87db1fa97b74b27624273ad17dbb7aec3349eee76591093b6a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Problem Ten dot Eight on page seventy-eight of the McNulty and Weigert review, arXiv version two. The tensor product construction is in Theorem Six dot One on page thirty-nine, and extendibility is defined in subsection Six dot Ten on page forty-seven.",
+    "path": "README.md",
+    "prior_credit": "Andreas Klappenecker and Martin Rötteler established the tensor product lower bound cited in the question. Daniel McNulty and Stefan Weigert proved strong unextendibility for every triple of mutually unbiased product bases in dimension six. Their review records this case in the paragraph following the question.",
+    "revision": "f56b7b6a12be91bcd7c4386df07bb52959a64b9c",
+    "sha256": "97b5c2790807336e08cc6d02c2fd5aed004f5328a13d713b9e0933f205c51255"
+  },
+  "source_digest": "97b5c2790807336e08cc6d02c2fd5aed004f5328a13d713b9e0933f205c51255",
+  "sources": {
+    "README.md": {
+      "sha256": "97b5c2790807336e08cc6d02c2fd5aed004f5328a13d713b9e0933f205c51255"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (factorCount : ℕ) (prime exponent : Fin factorCount → ℕ),\n    2 ≤ factorCount →\n    Function.Injective prime →\n    (∀ i, Nat.Prime (prime i) ∧ 0 < exponent i) →\n    let factorDimension := fun i : Fin factorCount => prime i ^ exponent i\n    let dimension := Finset.univ.prod factorDimension\n    let Index := (i : Fin factorCount) → Fin (factorDimension i)\n    ∀ (count : ℕ),\n      (∀ i, count ≤ factorDimension i + 1) →\n      (∃ i, count = factorDimension i + 1) →\n      ∀ (localBases : (i : Fin factorCount) →\n          Fin count → Fin (factorDimension i) → Fin (factorDimension i) → ℂ),\n        (∀ (i : Fin factorCount) (k : Fin count) (a b : Fin (factorDimension i)),\n          Finset.univ.sum (fun x : Fin (factorDimension i) =>\n            star (localBases i k a x) * localBases i k b x) =\n              (if a = b then (1 : ℂ) else 0)) →\n        (∀ (i : Fin factorCount) (k l : Fin count), k ≠ l →\n          ∀ a b : Fin (factorDimension i),\n            Complex.normSq\n              (Finset.univ.sum (fun x : Fin (factorDimension i) =>\n                star (localBases i k a x) * localBases i l b x)) =\n                  (1 : ℝ) / (factorDimension i : ℝ)) →\n        let productBasis := fun (k : Fin count) (a x : Index) =>\n          Finset.univ.prod (fun i : Fin factorCount => localBases i k (a i) (x i))\n        let inner := fun (v w : Index → ℂ) =>\n          Finset.univ.sum (fun x : Index => star (v x) * w x)\n        ¬ ∃ extension : Index → Index → ℂ,\n          (∀ a : Index, inner (extension a) (extension a) = 1) ∧\n          (∀ a b : Index, a ≠ b → inner (extension a) (extension b) = 0) ∧\n          (∀ (k : Fin count) (a b : Index),\n            Complex.normSq (inner (productBasis k a) (extension b)) =\n              (1 : ℝ) / (dimension : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "b26009adc211c87db1fa97b74b27624273ad17dbb7aec3349eee76591093b6a2"
+  },
+  "target_id": "proposition"
+}

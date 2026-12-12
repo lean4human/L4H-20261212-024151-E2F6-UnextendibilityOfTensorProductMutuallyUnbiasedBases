@@ -24,6 +24,30 @@
           "value": "本题询问，在任意非素数幂的合数维度中，由各素数幂因子的局部基族构成的互无偏基族，能否通过加入另一组互无偏基而扩张。六维已有结论，一般问题涵盖上述全部维度和局部基族的选择。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest dimension in the domain is six, with three product bases. Distinct positive prime powers have distinct sizes, and prime-power ambient dimension lies outside the domain.",
+        "correspondence": {
+          "conclusion": "For every such choice there is no additional ambient orthonormal basis whose vectors satisfy the mutual unbiasedness condition with every vector of every constructed basis.",
+          "correspondence": "Finite coordinate indices and Gram equations express the local and ambient bases. Pointwise products express the tensor construction, and complex norm squared expresses the cross-basis overlap.",
+          "definitions": "The source uses orthonormal bases in a finite complex Hilbert space. Mutual unbiasedness means that each squared overlap between different bases equals the reciprocal of the dimension.",
+          "hypotheses": "There are at least two distinct prime factors with positive exponents. Each factor carries a labeled pairwise mutually unbiased family whose size is the minimum of the local dimensions increased by one.",
+          "reviewer": "site-review-pIkayPr5Gafep3vsqWYyzix3CjszCrOgVcVflxUxlLU",
+          "scope": "The original question covers every composite dimension in the review’s convention and every labeled local choice in the specified construction. The source establishes the six-dimensional case.",
+          "source_statement": "Problem Ten dot Eight asks whether the family of product bases constructed in Theorem Six dot One is unextendible in composite dimensions."
+        },
+        "dependencies": "The source interpretation uses Definition One dot One and its overlap equation, Theorem Six dot One and its construction, and the definition of extendibility in subsection Six dot Ten. The Lean target imports Mathlib.",
+        "domains": "All factor counts, prime labels, exponent labels and basis counts are natural numbers on finite index sets. Local and ambient vectors have complex coordinates.",
+        "evidence": {
+          "audit_sha256": "01e100b2790b679e3a941bc964fd94802c5fddef69e5fde2fd50e291168f80e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9e1cba5af6caa5a7e847f9256691c9d4886972abca3353fabde6ba7dde03667"
+        },
+        "nonvacuity": "The complete systems in prime-power dimensions provide local families in every allowed factor. Selecting the common minimum number of bases from each gives instances of the proposition.",
+        "preparer": "site-publication-f56b7b6a12be91bcd7c4386df07bb52959a64b9c",
+        "reviewer": "site-review-pIkayPr5Gafep3vsqWYyzix3CjszCrOgVcVflxUxlLU",
+        "source_sha256": "97b5c2790807336e08cc6d02c2fd5aed004f5328a13d713b9e0933f205c51255",
+        "target_digest": "b26009adc211c87db1fa97b74b27624273ad17dbb7aec3349eee76591093b6a2"
+      },
       "source": {
         "authors": [
           "Daniel McNulty",
@@ -35,7 +59,7 @@
         "revision": "f56b7b6a12be91bcd7c4386df07bb52959a64b9c",
         "sha256": "97b5c2790807336e08cc6d02c2fd5aed004f5328a13d713b9e0933f205c51255"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b26009adc211c87db1fa97b74b27624273ad17dbb7aec3349eee76591093b6a2"
     }
   }
